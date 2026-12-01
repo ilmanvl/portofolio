@@ -217,7 +217,7 @@
     <section id="certificates" class="py-24 bg-gray-50 border-b border-gray-100 overflow-hidden relative">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold mb-4">Certificates & <span class="text-teal-500">Awards.</span></h2>
+                <h2 class="text-3xl font-bold mb-4">Certificates &amp; <span class="text-teal-500">Awards.</span></h2>
                 <p class="text-gray-500">Professional certifications that validate my technical expertise.</p>
             </div>
 
@@ -263,15 +263,21 @@
                     <div class="p-6 relative">
                         <h3 class="text-lg font-bold text-gray-900 mb-1 pr-6">Web Programming with AI</h3>
                         <i class="fas fa-expand-alt absolute top-7 right-6 text-gray-400 group-hover:text-teal-500 transition"></i>
-                        <p class="text-sm text-blue-600 font-medium mb-3 truncate">BBPVP Semarang & Plan Indonesia</p>
+                        <p class="text-sm text-blue-600 font-medium mb-3 truncate">BBPVP Semarang &amp; Plan Indonesia</p>
                         <p class="text-gray-500 text-xs font-medium"><i class="far fa-calendar-alt"></i> Issued: Oct 2026</p>
                     </div>
                 </div>
 
                 <!-- Card 4: Bangkit -->
-                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="openModal('Machine Learning Cohort', 'Bangkit Academy (Google, GoTo, Traveloka)', 'Issued: Dec 2024', 'images/bangkit-sertif.jpg', 'Graduated from the intensive MSIB Kampus Merdeka program led by Google, GoTo, and Traveloka. Focused on artificial intelligence engineering, large-scale data processing, deploying Machine Learning models in cloud environments, as well as developing leadership and Agile project management soft skills.')">
-                    <div class="h-56 bg-gray-100 relative overflow-hidden flex items-center justify-center p-4">
-                        <img src="images/bangkit-sertif.jpg" alt="Bangkit Certificate" class="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition duration-500">
+                <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden group hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="openModal('Machine Learning Cohort', 'Bangkit Academy (Google, GoTo, Traveloka)', 'Issued: Dec 2024', 'docs/Bangkit 2024 Certificate.pdf', 'Graduated from the intensive MSIB Kampus Merdeka program led by Google, GoTo, and Traveloka. Focused on artificial intelligence engineering, large-scale data processing, deploying Machine Learning models in cloud environments, as well as developing leadership and Agile project management soft skills.')">
+                    <div class="h-56 bg-gray-100 relative overflow-hidden flex items-center justify-center">
+                        <iframe src="docs/Bangkit 2024 Certificate.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="w-full h-full border-0 pointer-events-none bg-white group-hover:scale-105 transition duration-500">
+                        </iframe>
+                        <span class="absolute top-3 left-3 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow z-10">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
                     </div>
                     <div class="p-6 relative">
                         <h3 class="text-lg font-bold text-gray-900 mb-1 pr-6">Machine Learning Cohort</h3>
@@ -324,43 +330,117 @@
         </div>
 
         <!-- STRUKTUR MODAL -->
-        <div id="certModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div id="certModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
             <!-- Latar belakang gelap -->
             <div class="absolute inset-0 bg-gray-900 bg-opacity-70 backdrop-blur-sm cursor-pointer" onclick="closeModal()"></div>
             
-            <!-- Kotak Konten Modal -->
-            <div class="relative bg-white w-11/12 max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden transform scale-95 transition-transform duration-300 z-10" id="certModalContent">
+            <!-- Kotak Konten Modal (Diperlebar agar PDF tampil proporsional) -->
+            <div class="relative bg-white w-full max-w-5xl max-h-[90vh] rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden transform scale-95 transition-transform duration-300 z-10" id="certModalContent">
                 
                 <!-- Tombol Tutup (X) -->
-                <button onclick="closeModal()" class="absolute top-4 right-4 z-20 bg-white/50 hover:bg-gray-100 text-gray-800 w-8 h-8 rounded-full flex items-center justify-center transition">
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-20 bg-white/80 hover:bg-gray-100 text-gray-800 w-9 h-9 rounded-full flex items-center justify-center transition shadow-sm">
                     <i class="fas fa-times text-lg"></i>
                 </button>
 
-                <!-- Bagian Gambar Sertifikat -->
-                <div class="w-full md:w-1/2 bg-gray-100 p-6 flex items-center justify-center min-h-[250px] border-b md:border-b-0 md:border-r border-gray-200">
-                    <img id="modalImg" src="" alt="Certificate Preview" class="w-full h-auto max-h-[60vh] object-contain drop-shadow-md rounded">
+                <!-- Bagian Preview Sertifikat (Lebih lebar + fit ke bingkai) -->
+                <div class="w-full md:w-[58%] bg-gray-100 p-4 sm:p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-gray-200 gap-3">
+                    <img id="modalImg" src="" alt="Certificate Preview" class="hidden w-full h-auto max-h-[68vh] object-contain drop-shadow-md rounded">
+                    <iframe id="modalPdf" src="" class="hidden w-full h-[62vh] rounded-xl border border-gray-200 bg-white"></iframe>
+                    <a id="modalPdfLink" href="#" target="_blank" class="hidden items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
+                        <i class="fas fa-external-link-alt"></i> Buka PDF Penuh / Download
+                    </a>
                 </div>
                 
                 <!-- Bagian Teks Penjelasan -->
-                <div class="w-full md:w-1/2 p-8 md:p-10 flex flex-col justify-center overflow-y-auto">
-                    <h3 id="modalTitle" class="text-2xl font-bold text-gray-900 mb-2 leading-snug"></h3>
+                <div class="w-full md:w-[42%] p-6 sm:p-8 flex flex-col justify-center overflow-y-auto">
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-gray-900 mb-2 leading-snug pr-8"></h3>
                     <p id="modalIssuer" class="text-teal-600 font-semibold text-sm mb-1 uppercase tracking-wider"></p>
-                    <p id="modalDate" class="text-gray-500 text-xs font-medium mb-6 flex items-center gap-1"></p>
+                    <p id="modalDate" class="text-gray-500 text-xs font-medium mb-5 flex items-center gap-1"></p>
                     
-                    <div class="h-px w-12 bg-gray-300 mb-6"></div>
+                    <div class="h-px w-12 bg-gray-300 mb-5"></div>
                     
-                    <h4 class="text-sm font-bold text-gray-800 mb-2 uppercase tracking-widest"><i class="fas fa-info-circle text-gray-400 mr-2"></i> What I Learned</h4>
+                    <h4 class="text-xs font-bold text-gray-800 mb-2 uppercase tracking-widest"><i class="fas fa-info-circle text-gray-400 mr-1.5"></i> What I Learned</h4>
                     <p id="modalDesc" class="text-gray-600 text-sm leading-relaxed text-justify"></p>
                 </div>
             </div>
         </div>
-    </section>
 
- <!-- EXPERIENCE SECTION -->
+    <!-- EXPERIENCE SECTION -->
     <section id="experience" class="py-24 max-w-5xl mx-auto px-6 text-center">
         <h2 class="text-3xl font-bold mb-12" data-aos="fade-down">Work <span class="text-purple-600">Experience.</span></h2>
         
         <div class="space-y-8">
+            <!-- KOTAK BARU: PT TALENTA EDUKASI SEKUMPUL -->
+            <div class="bg-white border border-gray-100 rounded-3xl p-8 shadow-xl text-left hover:shadow-2xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up">
+                <div class="flex justify-between items-start flex-wrap gap-4 mb-6 border-b border-gray-100 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-indigo-50 border border-indigo-100 shadow-sm rounded-2xl flex items-center justify-center p-1 overflow-hidden relative">
+                            <span class="text-indigo-600 font-bold text-lg tracking-tight">TE</span>
+                            <img src="images/logo-ioda.png" alt="PT Talenta Edukasi Sekumpul Logo"
+                                onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')"
+                                onerror="this.classList.add('hidden')"
+                                class="w-full h-full object-contain relative z-10 scale-110">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Web Developer Intern</h3>
+                            <p class="text-purple-600 font-medium">PT Talenta Edukasi Sekumpul</p>
+                        </div>
+                    </div>
+                    <div class="text-right text-gray-500 text-sm">
+                        <p><i class="far fa-calendar-alt"></i> November 2026 - Present</p> 
+                        <p><i class="fas fa-map-marker-alt"></i> Indonesia</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600 mb-6">
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Developing and maintaining web application features and user interfaces aligned with operational requirements.</li>
+                        <li>Collaborating with the team on structuring clean code, database interactions, and responsive layouts.</li>
+                    </ul>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Testing application workflows, identifying edge cases, and refining UI/UX responsiveness across devices.</li>
+                        <li>Documenting development progress and delivering reliable features on schedule.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-3"><i class="fas fa-code"></i> Technologies Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-blue-50 hover:text-blue-600 transition cursor-default">HTML / CSS</span>
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-yellow-50 hover:text-yellow-600 transition cursor-default">JavaScript</span>
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-yellow-50 hover:text-yellow-600 transition cursor-default">Next.js</span>
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-yellow-50 hover:text-yellow-600 transition cursor-default">PHP</span>
+                    </div>
+                </div>
+
+                <!-- Documentation & Certificate (1 Foto Dokumentasi) -->
+                <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="w-full md:w-2/3">
+                        <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-3">
+                            <i class="fas fa-camera mr-1"></i> Activity Documentation
+                        </p>
+                        <div onclick="openModal('Internship at PT Talenta Edukasi Sekumpul', 'PT Talenta Edukasi Sekumpul', '2026', 'images/intern webdev.png', 'Internship documentation at PT Talenta Edukasi Sekumpul.')"
+                             class="group relative h-32 sm:h-36 max-w-sm rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                            <img src="images/intern webdev.png" alt="PT Talenta Edukasi Sekumpul Documentation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-lg">
+                                <i class="fas fa-camera mr-1"></i> Documentation
+                            </span>
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        <button type="button"
+                                onclick="openModal('Internship Certificate', 'PT Talenta Edukasi Sekumpul', '2026', 'docs/Surat Perjanjian Pemagangan - Ilma Navila.pdf', 'Internship proof / certificate from PT Talenta Edukasi Sekumpul.')"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-purple-50 hover:bg-purple-600 text-purple-600 hover:text-white border border-purple-100 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+                            <i class="fas fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- KOTAK 1: BPS -->
             <div class="bg-white border border-gray-100 rounded-3xl p-8 shadow-xl text-left hover:shadow-2xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up">
                 <div class="flex justify-between items-start flex-wrap gap-4 mb-6 border-b border-gray-100 pb-6">
@@ -389,6 +469,39 @@
                         <li>Strengthening analytical and real-world data handling skills, reinforcing my capability as a developer to manage complex databases.</li>
                     </ul>
                 </div>
+
+                <!-- Documentation & Certificate (2 Foto) -->
+                <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="w-full md:w-2/3">
+                        <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-3">
+                            <i class="fas fa-camera mr-1"></i> Activity Documentation
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div onclick="openModal('Field Data Collection', 'Badan Pusat Statistik (BPS)', 'June 2026 - August 2026', 'images/bps-1.jpeg', 'Field documentation during National Economic Census data collection in Kabupaten Pekalongan.')"
+                                 class="group relative h-28 sm:h-32 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                                <img src="images/bps-1.jpeg" alt="BPS Activity 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                    <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                                </div>
+                            </div>
+                            <div onclick="openModal('Business Profiling Survey', 'Badan Pusat Statistik (BPS)', 'June 2026 - August 2026', 'images/bps-2.jpeg', 'Direct interaction and business profiling verification with local business owners.')"
+                                 class="group relative h-28 sm:h-32 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                                <img src="images/bps-2.jpeg" alt="BPS Activity 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                    <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        <button type="button"
+                                onclick="openModal('Economic Census Enumerator — Proof', 'Badan Pusat Statistik (BPS)', 'June 2026 - August 2026', 'docs/SuratTugas_SensusEkonomi.pdf', 'Official assignment letter / certificate as Economic Census Enumerator at Badan Pusat Statistik Kabupaten Pekalongan.')"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-purple-50 hover:bg-purple-600 text-purple-600 hover:text-white border border-purple-100 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+                            <i class="fas fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- KOTAK 2: PLN -->
@@ -399,7 +512,7 @@
                             <img src="images/Logo_PLN.png" alt="PLN Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-gray-900">Finance & General Affairs Intern</h3>
+                            <h3 class="text-xl font-bold text-gray-900">Finance &amp; General Affairs Intern</h3>
                             <p class="text-purple-600 font-medium">PT PLN (Persero) UP3 Pekalongan</p>
                         </div>
                     </div>
@@ -409,7 +522,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600 mb-6">
                     <ul class="list-disc list-inside space-y-2">
                         <li>Supported the Finance and General Affairs division in managing corporate administrative tasks, data processing, and document archiving.</li>
                         <li>Gained a deep understanding of corporate business processes, enhancing my ability to design software/web solutions that align with actual business needs.</li>
@@ -427,28 +540,60 @@
                         <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-green-50 hover:text-green-600 transition cursor-default">Spreadsheet</span>
                     </div>
                 </div>
+
+                <!-- Documentation & Certificate (2 Foto) -->
+                <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="w-full md:w-2/3">
+                        <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-3">
+                            <i class="fas fa-camera mr-1"></i> Activity Documentation
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div onclick="openModal('Internship at PT PLN UP3 Pekalongan', 'PT PLN (Persero) UP3 Pekalongan', 'Jan 2025 - Apr 2025', 'images/pln-1.jpeg', 'Daily operational support in the Finance & General Affairs division at PT PLN (Persero) UP3 Pekalongan.')"
+                                class="group relative h-28 sm:h-32 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                                <img src="images/pln-1.jpeg" alt="PLN Activity 1" class="w-full h-full object-cover object-[50%_62%] group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                    <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                                </div>
+                            </div>
+                            <div onclick="openModal('Team Documentation — PT PLN', 'PT PLN (Persero) UP3 Pekalongan', 'Jan 2025 - Apr 2025', 'images/pln-2.jpeg', 'Documentation with the Finance & General Affairs team at PT PLN (Persero) UP3 Pekalongan.')"
+                                class="group relative h-28 sm:h-32 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                                <img src="images/pln-2.jpeg" alt="PLN Activity 2" class="w-full h-full object-cover object-[50%_38%] group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                    <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        <button type="button"
+                                onclick="openModal('Internship Certificate', 'PT PLN (Persero) UP3 Pekalongan', 'Jan 2025 - Apr 2025', 'docs/SuratKeteranganMagang ILMA.pdf', 'Official internship completion certificate from PT PLN (Persero) UP3 Pekalongan.')"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-purple-50 hover:bg-purple-600 text-purple-600 hover:text-white border border-purple-100 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+                            <i class="fas fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </div>
             </div>
             
             <!-- KOTAK 3: BANGKIT ACADEMY -->
             <div class="bg-white border border-gray-100 rounded-3xl p-8 shadow-xl text-left hover:shadow-2xl transition duration-300 transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
                 <div class="flex justify-between items-start flex-wrap gap-4 mb-6 border-b border-gray-100 pb-6">
                     <div class="flex items-center gap-4">
-                        <!-- Ganti ikon dengan Logo Bangkit/MSIB -->
                         <div class="w-14 h-14 bg-white border border-gray-100 shadow-sm rounded-xl flex items-center justify-center p-1.5 overflow-hidden">
                             <img src="images/logo_bangkit.jpg" alt="Bangkit Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900">Machine Learning Cohort</h3>
-                            <p class="text-purple-600 font-medium">Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka</p>
+                            <p class="text-purple-600 font-medium">Bangkit Academy led by Google, Tokopedia, Gojek, &amp; Traveloka</p>
                         </div>
                     </div>
                     <div class="text-right text-gray-500 text-sm">
                         <p><i class="far fa-calendar-alt"></i> Sep 2024 - Dec 2024</p>
-                        <p><i class="fas fa-map-marker-alt"></i> Indonesia</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Indonesia (Online)</p>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600 mb-6">
                     <ul class="list-disc list-inside space-y-2">
                         <li>Graduated from Bangkit Academy, an intensive tech and career readiness program officially endorsed by the Ministry of Education (MSIB).</li>
                         <li>Collaborated in a cross-functional team to build and launch <strong>Anemalyze</strong> as the final Capstone Project.</li>
@@ -466,6 +611,33 @@
                         <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-orange-50 hover:text-orange-600 transition cursor-default">TensorFlow</span>
                         <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-red-50 hover:text-red-500 transition cursor-default">Streamlit</span>
                         <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm hover:bg-blue-50 hover:text-blue-600 transition cursor-default">Pandas</span>
+                    </div>
+                </div>
+
+                <!-- Documentation & Certificate (1 Screenshot Google Meet) -->
+                <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="w-full md:w-2/3">
+                        <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-3">
+                            <i class="fas fa-video mr-1"></i> Online Session Documentation
+                        </p>
+                        <div onclick="openModal('Bangkit Academy — Online Session', 'Bangkit Academy (MSIB)', 'Sep 2024 - Dec 2024', 'images/bangkit-1.jpeg', 'Online mentoring and team collaboration session via Google Meet during Bangkit Academy 2024.')"
+                             class="group relative h-32 sm:h-36 max-w-sm rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer">
+                            <img src="images/bangkit-1.jpeg" alt="Bangkit Google Meet Session" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-lg">
+                                <i class="fas fa-video mr-1"></i> Google Meet Session
+                            </span>
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                                <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        <button type="button"
+                                onclick="openModal('Machine Learning Cohort', 'Bangkit Academy (Google, GoTo, Traveloka)', 'Issued: Dec 2024', 'docs/Bangkit 2024 Certificate.pdf', 'Graduated from the intensive MSIB Kampus Merdeka program led by Google, GoTo, and Traveloka.')"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-purple-50 hover:bg-purple-600 text-purple-600 hover:text-white border border-purple-100 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+                            <i class="fas fa-certificate"></i> View Certificate
+                        </button>
                     </div>
                 </div>
             </div>
@@ -586,15 +758,18 @@
                 <p class="text-gray-600 mb-10">Have a project idea, a question, or just want to say hi? Feel free to drop a message. I'm always open to new collaborative opportunities.</p>
                 
                 <div class="space-y-6">
-                    <div class="flex items-center gap-4 group cursor-default">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ilmanavila28@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-4 group">
                         <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition">
                             <i class="far fa-envelope"></i>
                         </div>
                         <div>
                             <p class="text-xs text-gray-500 uppercase font-bold tracking-wider">Email</p>
-                            <p class="font-medium text-gray-900 group-hover:text-blue-600 transition">ilmanavila28@gmail.com</p>
+                            <p class="font-medium text-gray-900 group-hover:text-blue-600 group-hover:underline transition">ilmanavila28@gmail.com</p>
                         </div>
-                    </div>
+                    </a>
                     
                     <div class="flex items-center gap-4 group cursor-default">
                         <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-xl group-hover:bg-pink-600 group-hover:text-white transition">
@@ -674,40 +849,57 @@
         const mIssuer = document.getElementById('modalIssuer');
         const mDate = document.getElementById('modalDate');
         const mImg = document.getElementById('modalImg');
+        const mPdf = document.getElementById('modalPdf');
+        const mPdfLink = document.getElementById('modalPdfLink');
         const mDesc = document.getElementById('modalDesc');
 
-        function openModal(title, issuer, date, imgSrc, desc) {
-            // Isi data ke dalam modal
+        function openModal(title, issuer, date, fileSrc, desc) {
             mTitle.textContent = title;
             mIssuer.textContent = issuer;
             mDate.innerHTML = '<i class="far fa-calendar-alt"></i> ' + date;
-            mImg.src = imgSrc;
             mDesc.textContent = desc;
 
-            // Tampilkan modal
+            const isPdf = fileSrc.toLowerCase().endsWith('.pdf');
+
+            if (isPdf) {
+                const cleanUrl = fileSrc.split('#')[0];
+                mImg.classList.add('hidden');
+                mImg.src = '';
+                mPdf.src = `${cleanUrl}#zoom=page-fit&toolbar=0&navpanes=0`;
+                mPdf.classList.remove('hidden');
+                mPdfLink.href = cleanUrl;
+                mPdfLink.classList.remove('hidden');
+                mPdfLink.classList.add('inline-flex');
+            } else {
+                mPdf.classList.add('hidden');
+                mPdf.src = '';
+                mPdfLink.classList.add('hidden');
+                mPdfLink.classList.remove('inline-flex');
+                mImg.src = fileSrc;
+                mImg.classList.remove('hidden');
+            }
+
             modal.classList.remove('hidden');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 modalContent.classList.remove('scale-95');
             }, 10);
             
-            // Nonaktifkan scroll pada halaman utama saat modal terbuka
             document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            // Jalankan animasi keluar (fade-out)
             modal.classList.add('opacity-0');
             modalContent.classList.add('scale-95');
             
             setTimeout(() => {
                 modal.classList.add('hidden');
-                // Kembalikan scroll pada halaman utama
+                mPdf.src = '';
+                mImg.src = '';
                 document.body.style.overflow = 'auto';
             }, 300);
         }
 
-        // Fitur tambahan: Menutup modal dengan menekan tombol 'Escape' pada keyboard
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape" && !modal.classList.contains('hidden')) {
                 closeModal();
@@ -719,11 +911,8 @@
 
         if (contactForm && submitBtn) {
             contactForm.addEventListener('submit', function() {
-                // Mengubah teks dan ikon saat proses kirim
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-                // Mematikan tombol agar tidak bisa diklik lagi
                 submitBtn.disabled = true;
-                // Menambahkan efek visual agar tombol terlihat tidak aktif
                 submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
                 submitBtn.classList.remove('hover:scale-[1.02]', 'hover:bg-gray-800');
             });
